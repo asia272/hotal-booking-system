@@ -25,3 +25,6 @@ export const AMENITY_ICONS = {
     MOUNTAIN_VIEW: assets.mountainIcon,
     POOL_ACCESS: assets.poolIcon,
 } satisfies Record<Amenity, unknown>;
+
+export const PLACEHOLDER_RATING = 4.9;
+export const PLACEHOLDER_REVIEW_COUNT = "200+";
