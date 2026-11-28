@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { assets } from "@/assets/assets";
+import { NewsletterForm } from "@/components/home/NewsletterForm";
 
 const COMPANY_LINKS = ["About", "Careers", "Press", "Blog", "Partners"];
 const SUPPORT_LINKS = [
@@ -57,8 +58,15 @@ export function Footer() {
                     <LinkColumn title="Company" links={COMPANY_LINKS} />
                     <LinkColumn title="Support" links={SUPPORT_LINKS} />
 
-                    {/* Newsletter column is added in the next step */}
-                    <div id="footer-newsletter" />
+                    <div>
+                        <h3 className="mb-5 font-serif text-sm uppercase tracking-wide text-muted">
+                            Stay Updated
+                        </h3>
+                        <p className="mb-4 text-sm text-muted">
+                            Subscribe to our newsletter for travel inspiration and special offers.
+                        </p>
+                        <NewsletterForm variant="footer" />
+                    </div>
                 </div>
 
                 <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-gray-200 pt-6 text-sm text-muted md:flex-row">
