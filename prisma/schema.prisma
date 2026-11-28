@@ -1,0 +1,98 @@
+generator client {
+    provider = "prisma-client"
+    output   = "../src/generated/prisma"
+}
+
+datasource db {
+    provider = "postgresql"
+}
+
+enum RoomType {
+    SINGLE_BED
+    DOUBLE_BED
+    FAMILY_SUITE
+    LUXURY_ROOM
+}
+
+enum Amenity {
+    FREE_WIFI
+    FREE_BREAKFAST
+    ROOM_SERVICE
+    MOUNTAIN_VIEW
+    POOL_ACCESS
+}
+
+enum PaymentStatus {
+    UNPAID
+    PAID
+}
+
+enum BookingStatus {
+    CONFIRMED
+    CANCELLED
+}
+
+/// Mirrors the Clerk user. `id` is the Clerk user ID.
+model User {
+    id        String    @id
+    email     String    @unique
+    name      String
+    imageUrl  String?
+    createdAt DateTime  @default(now())
+    hotel     Hotel?
+    bookings  Booking[]
+}
+
+/// One owner registers one hotel.
+model Hotel {
+    id        String    @id @default(cuid())
+    name      String
+    phone     String
+    address   String
+    city      String
+    ownerId   String    @unique
+    owner     User      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+    rooms     Room[]
+    bookings  Booking[]
+    createdAt DateTime  @default(now())
+
+    @@index([city])
+}
+
+model Room {
+    id            String    @id @default(cuid())
+    hotelId       String
+    hotel         Hotel     @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+    roomType      RoomType
+    pricePerNight Int // whole USD
+    amenities     Amenity[]
+    images        String[]
+    isAvailable   Boolean   @default(true)
+    bookings      Booking[]
+    createdAt     DateTime  @default(now())
+
+    @@index([hotelId])
+    @@index([isAvailable, pricePerNight])
+}
+
+model Booking {
+    id              String        @id @default(cuid())
+    userId          String
+    user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+    roomId          String
+    room            Room          @relation(fields: [roomId], references: [id], onDelete: Cascade)
+    hotelId         String
+    hotel           Hotel         @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+    checkIn         DateTime      @db.Date
+    checkOut        DateTime      @db.Date
+    guests          Int
+    totalPrice      Int
+    status          BookingStatus @default(CONFIRMED)
+    paymentStatus   PaymentStatus @default(UNPAID)
+    stripeSessionId String?       @unique
+    createdAt       DateTime      @default(now())
+
+    @@index([roomId, checkIn, checkOut])
+    @@index([userId])
+    @@index([hotelId])
+}
