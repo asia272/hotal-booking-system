@@ -7,6 +7,8 @@ import { prisma } from "@/lib/prisma";
 import { calculateNights, parseDateInput } from "@/lib/utils";
 import { bookingSchema, type BookingInput } from "@/lib/validations";
 import type { ActionResult } from "@/types";
+import { after } from "next/server";
+import { sendBookingConfirmationEmail } from "@/lib/booking-email";
 
 const ROOM_UNAVAILABLE = "This room is currently unavailable.";
 const DATES_TAKEN = "This room is not available for the selected dates.";
@@ -115,6 +117,7 @@ export async function createBooking(
 
         revalidatePath("/my-bookings");
         revalidatePath("/owner");
+        after(() => sendBookingConfirmationEmail(booking.id));
         return { success: true, data: { bookingId: booking.id } };
     } catch (error) {
         if (error instanceof BookingError) return { success: false, error: error.message };
