@@ -28,3 +28,7 @@ export const AMENITY_ICONS = {
 
 export const PLACEHOLDER_RATING = 4.9;
 export const PLACEHOLDER_REVIEW_COUNT = "200+";
+
+export const MAX_GUESTS = 10;
+export const MAX_NIGHTS = 30;
+export const PLACEHOLDER_STARS = 4;

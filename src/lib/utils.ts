@@ -23,3 +23,15 @@ export const parseDateInput = (value: string) => new Date(`${value}T00:00:00.000
 
 export const calculateNights = (checkIn: Date, checkOut: Date) =>
     Math.round((checkOut.getTime() - checkIn.getTime()) / MS_PER_DAY);
+
+export const toDateInputValue = (date: Date) => date.toISOString().slice(0, 10);
+
+export const addDays = (value: string, days: number) =>
+    toDateInputValue(new Date(parseDateInput(value).getTime() + days * MS_PER_DAY));
+
+/** True only for real calendar dates in "yyyy-MM-dd" form. */
+export const isValidDateString = (value: string) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const date = parseDateInput(value);
+    return !Number.isNaN(date.getTime()) && toDateInputValue(date) === value;
+};

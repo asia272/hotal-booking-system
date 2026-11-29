@@ -1,7 +1,8 @@
 import { z } from "zod";
 import { cities } from "@/assets/assets";
 import { Amenity, RoomType } from "@/generated/prisma/enums";
-import { MAX_ROOM_IMAGES } from "@/lib/constants";
+import { MAX_GUESTS, MAX_NIGHTS, MAX_ROOM_IMAGES } from "@/lib/constants";
+import { calculateNights, isValidDateString, parseDateInput, toDateInputValue } from "@/lib/utils";
 
 const roomTypes = Object.values(RoomType) as [RoomType, ...RoomType[]];
 const amenities = Object.values(Amenity) as [Amenity, ...Amenity[]];
@@ -32,3 +33,36 @@ export const createRoomSchema = z.object({
 
 export type RegisterHotelInput = z.infer<typeof registerHotelSchema>;
 export type CreateRoomInput = z.infer<typeof createRoomSchema>;
+
+export const bookingSchema = z
+    .object({
+        roomId: z.string().min(1, "Room not found."),
+        checkIn: z.string().refine(isValidDateString, "Select a valid check-in date."),
+        checkOut: z.string().refine(isValidDateString, "Select a valid check-out date."),
+        guests: z
+            .number({ message: "Enter the number of guests." })
+            .int("Guests must be a whole number.")
+            .min(1, "At least 1 guest is required.")
+            .max(MAX_GUESTS, `A maximum of ${MAX_GUESTS} guests is allowed per booking.`),
+    })
+    .superRefine(({ checkIn, checkOut }, ctx) => {
+        if (!isValidDateString(checkIn) || !isValidDateString(checkOut)) return;
+
+        const checkInDate = parseDateInput(checkIn);
+        const checkOutDate = parseDateInput(checkOut);
+        const today = parseDateInput(toDateInputValue(new Date()));
+
+        if (checkInDate.getTime() < today.getTime()) {
+            ctx.addIssue({ code: "custom", path: ["checkIn"], message: "Check-in cannot be in the past." });
+        } else if (checkOutDate.getTime() <= checkInDate.getTime()) {
+            ctx.addIssue({ code: "custom", path: ["checkOut"], message: "Check-out must be after check-in." });
+        } else if (calculateNights(checkInDate, checkOutDate) > MAX_NIGHTS) {
+            ctx.addIssue({
+                code: "custom",
+                path: ["checkOut"],
+                message: `You can book up to ${MAX_NIGHTS} nights at a time.`,
+            });
+        }
+    });
+
+export type BookingInput = z.infer<typeof bookingSchema>;
