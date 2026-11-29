@@ -16,16 +16,17 @@ export function Testimonials() {
                 </div>
 
                 <div className="mt-14 grid gap-6 md:grid-cols-3">
-                    {testimonials.map((item) => (
+                    {testimonials.map((item, index) => (
                         <figure key={item.id} className="rounded-xl bg-white p-6 shadow-sm">
                             <div className="flex items-center gap-3">
                                 <Image
-                                    src={item.image}
-                                    alt={item.name}
-                                    width={48}
-                                    height={48}
-                                    className="size-12 rounded-full object-cover"
+                                    key={index}
+                                    src={index < item.rating ? assets.starIconFilled : assets.starIconOutlined}
+                                    alt=""
+                                    width={16}
+                                    height={16}
                                 />
+
                                 <div>
                                     <figcaption className="font-serif">{item.name}</figcaption>
                                     <p className="text-xs text-muted">{item.address}</p>

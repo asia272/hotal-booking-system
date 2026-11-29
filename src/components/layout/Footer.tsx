@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { assets } from "@/assets/assets";
 import { NewsletterForm } from "@/components/home/NewsletterForm";
+import { Logo } from "../ui/Logo";
 
 const COMPANY_LINKS = ["About", "Careers", "Press", "Blog", "Partners"];
 const SUPPORT_LINKS = [
@@ -41,7 +42,7 @@ export function Footer() {
             <div className="mx-auto max-w-7xl px-6 pb-8 pt-16 md:px-10">
                 <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
                     <div>
-                        <Image src={assets.logo} alt="QuickStay" className="h-9 w-auto" />
+                        <Logo className="h-9 w-auto text-ink" />
                         <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
                             Discover the world&apos;s most extraordinary places to stay, from boutique hotels
                             to luxury villas and private islands.

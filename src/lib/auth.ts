@@ -1,11 +1,14 @@
+import { cache } from "react";
+import { redirect } from "next/navigation";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { prisma } from "@/lib/prisma";
 
 /**
  * Returns the DB user (with their hotel, if any) for the signed-in Clerk user.
  * Creates the DB record on first sign-in. Returns null when signed out.
+ * Wrapped in `cache` so one request never hits the database twice.
  */
-export async function getCurrentUser() {
+export const getCurrentUser = cache(async () => {
     const { userId } = await auth();
     if (!userId) return null;
 
@@ -30,18 +33,11 @@ export async function getCurrentUser() {
         create: { id: userId, email, name, imageUrl: clerkUser.imageUrl },
         include: { hotel: true },
     });
-}
+});
 
-/** Use in server actions: throws if the visitor is not signed in. */
-export async function requireUser() {
+/** For owner pages: sends anyone without a registered hotel back to the home page. */
+export async function getOwnerOrRedirect() {
     const user = await getCurrentUser();
-    if (!user) throw new Error("You must be signed in.");
-    return user;
-}
-
-/** Use in owner actions: throws if the user has not registered a hotel. */
-export async function requireOwner() {
-    const user = await requireUser();
-    if (!user.hotel) throw new Error("Register your hotel first.");
+    if (!user?.hotel) redirect("/");
     return { user, hotel: user.hotel };
 }
