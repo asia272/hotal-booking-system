@@ -12,7 +12,7 @@
 
 **[🔗 Live Demo](https://hotal-booking-system.vercel.app/)**
 
-![QuickStay preview](./preview.png)
+![QuickStay preview](/preview.png)
 
 </div>
 
