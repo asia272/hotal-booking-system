@@ -58,7 +58,7 @@ export async function createCheckoutSession(bookingId: string): Promise<ActionRe
                     },
                 },
             ],
-            success_url: `${appUrl}/my-bookings?payment=success`,
+            success_url: `${appUrl}/my-bookings?payment=success&session_id={CHECKOUT_SESSION_ID}`,
             cancel_url: `${appUrl}/my-bookings?payment=cancelled`,
         });
 
