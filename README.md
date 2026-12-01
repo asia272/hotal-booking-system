@@ -10,7 +10,7 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![Stripe](https://img.shields.io/badge/Stripe-Payments-635BFF?logo=stripe&logoColor=white)
 
-**[🔗 Live Demo](https://hotal-booking-system.vercel.app/)**
+**[🔗 Live Demo](https://hotal-booking-system.vercel.app/)** **[🔗 figma design](https://www.figma.com/design/vWAjka7MDKh3QWfvERF6Mx/QuickStay?node-id=0-1&p=f&t=Q7veIJoxnu6zNsiy-0)**
 
 ![QuickStay preview](./public/preview.png)
 
